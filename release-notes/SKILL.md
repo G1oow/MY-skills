@@ -44,6 +44,7 @@ allowed-tools: Bash(git log *), Bash(git describe *), Bash(git diff *), Bash(git
    - Security / 安全
 2. Write one bullet per user-visible change, in the present tense, naming the feature rather than the file. Write the bullets in the same language as the user's request. When a bullet corresponds to a PR, append the PR reference like `(#123)` (multiple: `(#123, #456)`); omit the reference only when no PR is available.
 3. Add a short `Upgrade notes` section (`升级说明` in Chinese) after the headings when a change needs action (`!` or `BREAKING CHANGE:` in a commit, a removed/renamed API, or a required database migration), naming what breaks and what to do instead.
+4. Separate each section with a Markdown horizontal rule (`---`) on its own line before the section heading, including the first section after the title or intro.
 
 ### 4. Check database migrations
 
@@ -81,6 +82,11 @@ Use an optional title line without a date:
 ## <version or Unreleased>
 
 ### Added
+- ... (#123)
+
+---
+
+### Changed
 - ... (#123)
 ```
 
