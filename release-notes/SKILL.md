@@ -25,6 +25,7 @@ allowed-tools: Bash(git log *), Bash(git describe *), Bash(git diff *), Bash(git
 4. Enrich the remaining commits with PR context when available:
    - For commits that reference a PR (for example `(#123)`), fetch PR details with `gh api repos/{owner}/{repo}/pulls/<number>` (title, description, labels); `gh api repos/{owner}/{repo}/commits/<sha>/pulls` also lists PRs for a commit. Substitute `{owner}` and `{repo}` from `git remote -v`.
    - Use PR titles, descriptions and labels to categorize and merge changes.
+   - Also collect related issue references from commit messages and PR descriptions (for example `fixes #456`, `closes #456`, or `#456`).
    - If `gh` is unavailable, unauthenticated, or the API call fails, continue with commit messages only and state that PR context was unavailable. Do not block.
 
 ### 2. Categorize and transform
@@ -42,7 +43,7 @@ allowed-tools: Bash(git log *), Bash(git describe *), Bash(git diff *), Bash(git
    - Fixed / 修复
    - Removed / 移除
    - Security / 安全
-2. Write one bullet per user-visible change, in the present tense, naming the feature rather than the file. Write the bullets in the same language as the user's request. When a bullet corresponds to a PR, append the PR reference like `(#123)` (multiple: `(#123, #456)`); omit the reference only when no PR is available.
+2. Write one bullet per user-visible change, in the present tense, naming the feature rather than the file. Write the bullets in the same language as the user's request. When a bullet corresponds to a PR, append the PR reference like `(#123)` (multiple: `(#123, #456)`); omit the PR reference only when no PR is available. When the change also fixes or relates to an issue, include the issue reference in the same parentheses, for example `(#123, fixes #456)` or `(#123, #456)`; use `fixes` or `closes` when the commit or PR says it resolves the issue.
 3. Add a short `Upgrade notes` section (`升级说明` in Chinese) after the headings when a change needs action (`!` or `BREAKING CHANGE:` in a commit, a removed/renamed API, or a required database migration), naming what breaks and what to do instead.
 4. Separate each section with a Markdown horizontal rule (`---`) on its own line before the section heading, including the first section after the title or intro.
 5. Do not repeat the release version number in the body when the title already contains it; omit redundant version lines such as `版本 v1.3.0（versionCode 148）`.
@@ -73,7 +74,7 @@ Before the output, show a compact summary line or list with the counts you found
 
 ### 6. Output formats
 
-Default to the grouped release notes below when the user does not name a format. Output normal Markdown (headings, lists, inline code) directly; do not wrap the whole output in a fenced code block. Use the section headings in the same language as the request (`新增`, `变更`, `修复`, `移除`, `安全`, `升级说明` in Chinese), include each bullet's related PR reference like `(#123)` when available, and do not add a date to the release note title.
+Default to the grouped release notes below when the user does not name a format. Output normal Markdown (headings, lists, inline code) directly; do not wrap the whole output in a fenced code block. Use the section headings in the same language as the request (`新增`, `变更`, `修复`, `移除`, `安全`, `升级说明` in Chinese), include each bullet's related PR and issue references like `(#123)` or `(#123, fixes #456)` when available, and do not add a date to the release note title.
 
 #### Grouped release notes (default)
 
