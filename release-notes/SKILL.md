@@ -29,13 +29,11 @@ allowed-tools: Bash(git log *), Bash(git describe *)
    - Security
 6. Write one bullet per user-visible change, in the present tense, naming the feature rather than the file. Write the bullets in the same language as the user's request.
 7. Add a short Upgrade notes section after the headings when a change needs action (`!` or `BREAKING CHANGE:` in a commit, or a removed/renamed API), naming what breaks and what to do instead.
-8. Do not add a separate version line (such as `版本 v1.3.0（versionCode 148）`) or an opening intro paragraph in the body; after the optional title line, start directly with the first section heading (`### Added` or its localized equivalent).
+8. Do not add a title line, a separate version line (such as `版本 v1.3.0（versionCode 148）`), or an opening intro paragraph in the body; start directly with the first section heading (`### Added` or its localized equivalent).
 
-Format the notes as one fenced markdown block, with an optional title line:
+Format the notes as one fenced markdown block, starting directly with the first section heading:
 
 ```markdown
-## <version or Unreleased>
-
 ### Added
 - ...
 ```
