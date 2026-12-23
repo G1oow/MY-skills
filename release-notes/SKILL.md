@@ -29,21 +29,22 @@ allowed-tools: Bash(git log *), Bash(git describe *), Bash(git diff *), Bash(git
 
 ### 2. Categorize and transform
 
-- Map Conventional Commits to sections: `feat` → Added; `fix` → Fixed; `perf` and user-visible behavior changes → Changed; deprecated or removed features → Removed; security fixes → Security. Strip the `type(scope):` prefix from the bullet text.
+- Map Conventional Commits to sections: `feat` → Added; `fix` → Fixed; `perf` and user-visible behavior changes → Changed; deprecated or removed features → Removed; security fixes → Security. Strip the `type(scope):` prefix from the bullet text. When the user's request is in Chinese, use the Chinese headings `新增`, `变更`, `修复`, `移除` and `安全`.
 - Treat breaking changes (`!` or `BREAKING CHANGE:`) as changes needing an `Upgrade notes` entry.
 - Drop non-user-facing work: `refactor`, `chore`, `docs`, `test` and `style` commits, dependency bumps, CI changes and internal docs. If a refactor or style change has a user-visible effect, describe that effect instead and include it.
 - Convert technical language into product language using the transformation table below.
 
 ### 3. Group and write
 
-1. Group what remains under these headings, in this order, and leave out any heading with nothing under it:
-   - Added
-   - Changed
-   - Fixed
-   - Removed
-   - Security
-2. Write one bullet per user-visible change, in the present tense, naming the feature rather than the file. Write the bullets in the same language as the user's request.
-3. Add a short `Upgrade notes` section after the headings when a change needs action (`!` or `BREAKING CHANGE:` in a commit, a removed/renamed API, or a required database migration), naming what breaks and what to do instead.
+1. Group what remains under these headings, in this order, and leave out any heading with nothing under it. Use the headings in the same language as the user's request; when the request is in Chinese, use `新增`, `变更`, `修复`, `移除` and `安全`:
+   - Added / 新增
+   - Changed / 变更
+   - Fixed / 修复
+   - Removed / 移除
+   - Security / 安全
+2. Write one bullet per user-visible change, in the present tense, naming the feature rather than the file. Write the bullets in the same language as the user's request. When a bullet corresponds to a PR, append the PR reference like `(#123)` (multiple: `(#123, #456)`); omit the reference only when no PR is available.
+3. Add a short `Upgrade notes` section (`升级说明` in Chinese) after the headings when a change needs action (`!` or `BREAKING CHANGE:` in a commit, a removed/renamed API, or a required database migration), naming what breaks and what to do instead.
+4. Separate each section with a Markdown horizontal rule (`---`) on its own line before the section heading, including the first section after the title or intro.
 
 ### 4. Check database migrations
 
@@ -71,17 +72,22 @@ Before the output, show a compact summary line or list with the counts you found
 
 ### 6. Output formats
 
-Default to the grouped release notes below when the user does not name a format. Output normal Markdown (headings, lists, inline code) directly; do not wrap the whole output in a fenced code block.
+Default to the grouped release notes below when the user does not name a format. Output normal Markdown (headings, lists, inline code) directly; do not wrap the whole output in a fenced code block. Use the section headings in the same language as the request (`新增`, `变更`, `修复`, `移除`, `安全`, `升级说明` in Chinese), include each bullet's related PR reference like `(#123)` when available, and do not add a date to the release note title.
 
 #### Grouped release notes (default)
 
-Use an optional title line:
+Use an optional title line without a date:
 
 ```markdown
-## <version or Unreleased> - <today's date, YYYY-MM-DD>
+## <version or Unreleased>
 
 ### Added
-- ...
+- ... (#123)
+
+---
+
+### Changed
+- ... (#123)
 ```
 
 #### CHANGELOG.md section (technical, for developers)
@@ -89,7 +95,7 @@ Use an optional title line:
 When the user asks for a changelog entry or CHANGELOG.md section:
 
 ```markdown
-## [<version>] - <YYYY-MM-DD>
+## [<version>]
 
 ### Objective
 <1-2 sentence summary>
