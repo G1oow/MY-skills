@@ -45,8 +45,8 @@ allowed-tools: Bash(git log *), Bash(git describe *), Bash(git diff *), Bash(git
    - Security / 安全
 2. Write one bullet per user-visible change, in the present tense, naming the feature rather than the file. Write the bullets in the same language as the user's request. When a bullet corresponds to a PR, append the PR reference like `(#123)` (multiple: `(#123, #456)`); omit the PR reference only when no PR is available. When the change also fixes or relates to an issue, include the issue reference in the same parentheses, for example `(#123, fixes #456)` or `(#123, #456)`; use `fixes` or `closes` when the commit or PR says it resolves the issue.
 3. Add a short `Upgrade notes` section (`升级说明` in Chinese) after the headings when a change needs action (`!` or `BREAKING CHANGE:` in a commit, a removed/renamed API, or a required database migration), naming what breaks and what to do instead.
-4. Separate each subsequent section with a Markdown horizontal rule (`---`) on its own line before the section heading. Do not put a separator at the top of the body or before the first section heading.
-5. Start the body directly with the first section heading (for example `### 新增` or `### Added`); do not put a title line, intro paragraph, version line, or summary before it. The release title supplied by the platform (for example a GitHub Release title) already shows the version, so do not repeat it in the body.
+4. Separate each subsequent section with a Markdown horizontal rule (`---`) on its own line before the section heading. Do not put a separator at the top of the body or before the first section after the title or intro, because GitHub already renders a divider under the title heading.
+5. Do not repeat the release version number in the body when the title already contains it; omit redundant version lines such as `版本 v1.3.0（versionCode 148）`.
 
 ### 4. Check database migrations
 
@@ -70,17 +70,19 @@ Example alert format:
 
 ### 5. Show a short summary
 
-If you include a compact summary, place it after the release notes, never before the first section heading. Keep it short with the counts you found: commits, PRs merged (when available), features, bug fixes, improvements, and the database migration status.
+Before the output, show a compact summary line or list with the counts you found: commits, PRs merged (when available), features, bug fixes, improvements, and the database migration status. Keep it short; it is a status header, not a separate report.
 
 ### 6. Output formats
 
-Default to the grouped release notes below when the user does not name a format. Output normal Markdown (headings, lists, inline code) directly; do not wrap the whole output in a fenced code block. Use the section headings in the same language as the request (`新增`, `变更`, `修复`, `移除`, `安全`, `升级说明` in Chinese), include each bullet's related PR and issue references like `(#123)` or `(#123, fixes #456)` when available, and start directly with the first section heading: do not add a title line, separator, intro paragraph, version line, or summary before it.
+Default to the grouped release notes below when the user does not name a format. Output normal Markdown (headings, lists, inline code) directly; do not wrap the whole output in a fenced code block. Use the section headings in the same language as the request (`新增`, `变更`, `修复`, `移除`, `安全`, `升级说明` in Chinese), include each bullet's related PR and issue references like `(#123)` or `(#123, fixes #456)` when available, and do not add a date to the release note title.
 
 #### Grouped release notes (default)
 
-Start directly with the first section heading:
+Use an optional title line without a date:
 
 ```markdown
+## <version or Unreleased>
+
 ### Added
 - ... (#123)
 
