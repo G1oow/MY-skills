@@ -16,7 +16,7 @@ Agent 技能集合仓库。目前提供 `release-notes` 技能：把最近的提
   - 已存在的 tag / 版本 → 取上一个 tag 到该 tag 的提交；
   - 尚未存在的版本名 → 取最新 tag 到 `HEAD` 的提交；
   - 命令失败或范围内无提交时直接停止，不编造发布内容。
-- **输出**：一个 fenced Markdown 代码块，按 Added → Changed → Fixed → Removed → Security 顺序分组（空分组省略；中文请求使用 新增 / 变更 / 修复 / 移除 / 安全），有破坏性变更时追加 `升级说明`（Upgrade notes）；不主动修改 `CHANGELOG.md`。
+- **输出**：一个 fenced Markdown 代码块，按 Added → Changed → Fixed → Removed → Security 顺序分组（空分组省略；中文请求使用 #新增 / #变更 / #修复 / #移除 / #安全），有破坏性变更时追加 `#升级说明`（Upgrade notes）；不主动修改 `CHANGELOG.md`。
 - **权限**：只读的 `git log`、`git describe`，不会改动工作区。
 
 ## 安装
