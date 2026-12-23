@@ -33,7 +33,7 @@ allowed-tools: Bash(git log *), Bash(git describe *)
 Format the notes as one fenced markdown block, with an optional title line:
 
 ```markdown
-## <version or Unreleased> - <today's date, YYYY-MM-DD>
+## <version or Unreleased>
 
 ### Added
 - ...
