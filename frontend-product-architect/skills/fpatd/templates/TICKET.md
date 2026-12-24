@@ -5,6 +5,7 @@
 - Blocked by: `None (can start immediately)` or `<T01, T02 / #issue>`
 - Blocks: `<T03 / #issue>` or `None`
 - Target session budget: 1 fresh `/FPADO` session（≤ 3 个主要组件/页面区域 · ≤ 2 个 AC · 无新架构决策）
+- 模板说明：本文件仅作骨架；按实际填写并删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：1.6.1（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）
 
 ## What it delivers (vertical slice)
 Describe the end-to-end user-observable or independently verifiable behavior this ticket makes work. Do not write a horizontal layer-by-layer checklist.
@@ -26,7 +27,7 @@ Describe the end-to-end user-observable or independently verifiable behavior thi
 - [ ] Ticket status updated and progress logged for the next session.
 
 ## Out of scope for this ticket
-- 
+- <填写本 Ticket 明确不做的事项；无则删除本节>
 
 ## Handoff log (filled by `/FPADO`)
 - Changed files:

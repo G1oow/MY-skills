@@ -36,7 +36,7 @@ Agent 技能集合仓库。目前提供 `release-notes` 技能：把最近的提
 
 - **推荐流程**：小型任务 `/FPA → /FPADO`；跨会话 `/FPA → /FPATD → /FPADO <ticket>`；大型项目 `/FPA → /FPATS → /FPATD → /FPADO <ticket>`。
 - **安装**：将 `frontend-product-architect/skills/` 下的四个目录（`fpa`、`fpats`、`fpatd`、`fpado`）分别复制到 Agent 技能目录，保持各自 `references/`、`templates/` 与 `SKILL.md` 同级；可选把 `frontend-product-architect/slash-commands/*.md` 复制到项目命令目录。
-- **说明**：详细安装、维护检查（质量基线同步脚本）与版本信息见 [`frontend-product-architect/README.md`](frontend-product-architect/README.md)。
+- **说明**：详细安装、维护检查（质量基线同步脚本与包一致性校验脚本）与版本信息见 [`frontend-product-architect/README.md`](frontend-product-architect/README.md)。
 
 ## 安装
 
@@ -76,7 +76,7 @@ cp -R ./release-notes ~/.agents/skills/release-notes
 ├── frontend-product-architect/           # 前端产品架构四命令技能包
 │   ├── README.md
 │   ├── VERSION
-│   ├── scripts/check-quality-standard-sync.mjs
+│   ├── scripts/                          # check-quality-standard-sync.mjs（基线副本同步）、verify-pack.mjs（包一致性校验）
 │   ├── skills/{fpa,fpats,fpatd,fpado}/   # 四个独立 Skill（各含 SKILL.md 与 references/templates）
 │   └── slash-commands/                   # 可选 /FPA /FPATS /FPATD /FPADO 命令封装
 ├── AGENTS.md                             # 项目约定与渲染示例 note
