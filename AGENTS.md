@@ -2,7 +2,7 @@
 
 本仓库维护 Agent 技能，目前包含 `release-notes`（见 `release-notes/SKILL.md`）与 `frontend-product-architect` 前端产品架构四命令技能包（`fpa` / `fpats` / `fpatd` / `fpado`，见 `frontend-product-architect/README.md`）。
 
-`frontend-product-architect` 的质量基线唯一来源是其 `skills/fpa/references/FRONTEND_QUALITY_STANDARD.md`；修改后运行 `node frontend-product-architect/scripts/check-quality-standard-sync.mjs`（或追加 `--sync`）保持 `fpado` 副本一致。
+`frontend-product-architect` 的质量基线唯一来源是其 `skills/fpa/references/FRONTEND_QUALITY_STANDARD.md`，引用它的其它技能必须随包携带字节一致的副本。修改技能包后运行 `node frontend-product-architect/scripts/check-quality-standard-sync.mjs`（或追加 `--sync` 同步副本），并运行 `node frontend-product-architect/scripts/verify-pack.mjs`（校验 VERSION、README 版本、frontmatter、模板版本与包内路径引用）。
 
 ## 渲染示例 note
 

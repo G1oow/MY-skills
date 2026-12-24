@@ -1,6 +1,6 @@
 # Frontend Product Architect — Four-command Skill Pack
 
-Version: **1.6.0**
+Version: **1.6.1**
 
 This package separates discovery/planning, formal spec freezing, multi-session task decomposition, and implementation into four independently invokable Skills. Instead of relying on bloated fill-in-the-blank templates, it drives quality through **concise frontend engineering standards** (layout, tokens, theming, motion, Core Web Vitals, accessibility) plus **compact golden examples** (plan-summary and ticket examples), keeping only the 3 minimal contract templates needed for cross-session handoff.
 
@@ -16,7 +16,8 @@ frontend-product-architect/
 ├── README.md
 ├── VERSION
 ├── scripts/
-│   └── check-quality-standard-sync.mjs        # Verifies the fpado copy is byte-identical (--sync to fix)
+│   ├── check-quality-standard-sync.mjs        # Verifies every shipped baseline copy is byte-identical (--sync to fix)
+│   └── verify-pack.mjs                        # Verifies VERSION, frontmatter, template versions and in-pack path references
 ├── skills/
 │   ├── fpa/
 │   │   ├── SKILL.md
@@ -58,12 +59,15 @@ Install the four skill folders separately into your Coding Agent's Skills direct
 
 ## Maintainer check
 
-`skills/fpa/references/FRONTEND_QUALITY_STANDARD.md` is the single source of truth for the frontend quality baseline; the other skills reference it instead of restating it, and project docs record only project-specific deltas/exceptions. `skills/fpado/references/` carries a byte-identical copy so `/FPADO` can be installed standalone. After editing the baseline, run:
+`skills/fpa/references/FRONTEND_QUALITY_STANDARD.md` is the single source of truth for the frontend quality baseline; the other skills reference it instead of restating it, and project docs record only project-specific deltas/exceptions. Every other skill whose `SKILL.md` points at `references/FRONTEND_QUALITY_STANDARD.md` must ship a byte-identical copy (currently `skills/fpado/references/`) so it can be installed standalone. After editing the baseline or any skill, run:
 
 ```bash
-node scripts/check-quality-standard-sync.mjs          # verify (exits 1 on drift)
-node scripts/check-quality-standard-sync.mjs --sync   # copy the fpa baseline into fpado
+node scripts/check-quality-standard-sync.mjs          # verify copies (exits 1 on drift)
+node scripts/check-quality-standard-sync.mjs --sync   # copy the fpa baseline into every skill that ships a copy
+node scripts/verify-pack.mjs                          # verify VERSION / README version / template versions / frontmatter names / in-pack path references
 ```
+
+The two scripts are the manual gate for this package; run them before committing changes to it.
 
 ## Tool capability and truthfulness
 

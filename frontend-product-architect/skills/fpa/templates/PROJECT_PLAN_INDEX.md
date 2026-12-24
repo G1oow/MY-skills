@@ -2,6 +2,8 @@
 
 > FPA 项目方案包的唯一入口。`/FPADO`、`/FPATS`、`/FPATD` 优先读取本文件定位其余文档，并按状态执行。
 
+> 模板说明：本文件仅作骨架；按项目实际填写，删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：1.6.1（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）。
+
 ## Project metadata
 - Project name:
 - Generated date:

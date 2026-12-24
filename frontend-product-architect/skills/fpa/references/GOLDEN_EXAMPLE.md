@@ -1,6 +1,6 @@
 # Golden Example — 合格产出的密度与标准参考
 
-> 本文件只展示“什么是好方案摘要”的体量与具体度，不要照抄业务内容。纵向切片 Ticket 的范例见 `fpatd/references/GOLDEN_EXAMPLE.md`。
+> 本文件只展示“什么是好方案摘要”的体量与具体度，不要照抄业务内容。若同级安装了 `fpatd` 技能，纵向切片 Ticket 的范例见该技能的 `references/GOLDEN_EXAMPLE.md`；单独安装 `fpa` 时忽略此提示即可。
 
 ## 示例：精简方案摘要（小型 SaaS 列表页改版）
 - **目标与范围**：让运营在 3 秒内按状态筛选并批量停用异常任务。Must：搜索、状态筛选、批量停用（带确认与撤销 Toast）、移动端卡片切换。Out of Scope：任务新建编辑器、历史审计导出。

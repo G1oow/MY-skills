@@ -4,6 +4,7 @@
 > Status: `spec-draft` / `spec-published`
 > Source plan version: `<version>`
 > Target Tracker / Location: `<GitHub Issue # / Linear ID / docs/specs/<slug>.md>`
+> 模板说明：本文件仅作骨架；按项目实际填写，删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：1.6.1（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）。
 
 > 文档路径按实际存在的文件引用；缺少独立文档时回退到 `docs/FRONTEND_PLAN.md` 对应章节，不要编造空文件。
 

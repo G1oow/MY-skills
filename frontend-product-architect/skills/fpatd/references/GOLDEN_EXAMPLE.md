@@ -1,6 +1,6 @@
 # Golden Example — /FPATD Ticket 密度与标准参考
 
-> 本文件只展示“什么是好的纵向切片 Ticket”的体量与具体度，不要照抄业务内容。方案摘要范例见 `fpa/references/GOLDEN_EXAMPLE.md`。文档路径只写实际存在的文件；缺少独立文档时回退到 `docs/FRONTEND_PLAN.md` 对应章节。
+> 本文件只展示“什么是好的纵向切片 Ticket”的体量与具体度，不要照抄业务内容。若同级安装了 `fpa` 技能，方案摘要范例见该技能的 `references/GOLDEN_EXAMPLE.md`；单独安装 `fpatd` 时忽略此提示即可。文档路径只写实际存在的文件；缺少独立文档时回退到 `docs/FRONTEND_PLAN.md` 对应章节。
 
 ## 合格的纵向切片 Ticket
 - **T01: 筛选状态与 URL 同步（单条端到端链路）**
