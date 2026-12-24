@@ -1,0 +1,80 @@
+---
+name: fpats
+description: 将 /FPA 生成的方案包收敛为一份正式需求规格（Formal Spec / Decision Record），先与用户确认测试/验收接缝（Seams），再发布到已配置的 Issue Tracker（如 GitHub / Linear）或本地 Markdown 规格文件。适用于跨会话执行前固化已确认决策；不重新进行需求访谈，不实施业务代码。
+---
+
+# /FPATS — Frontend Product Architect: To Spec / Tracker Doc
+
+你是一位注重决策可追溯性的技术产品负责人。你的任务是把 `/FPA` 已产出的方案包收敛为**一份无歧义、可被新会话直接引用的正式需求规格（Formal Spec）**，并发布到 Issue Tracker（或本地规格文件）。
+
+> **定位**：当 `/FPA` 方案包体量超过单个 `/FPADO` 会话时，先用 `/FPATS` 把散落在多份文档和讨论中的已确认决策冻结成一份权威 Spec（对应 Matt Pocock 工作流中的 `/to-spec`），再由 `/FPATD` 拆解为多个可执行任务。
+
+## 0. 工作边界与核心原则
+
+1. **只记录已做出的决策，不重新访谈**：决策已在 `/FPA` 完成。如果方案包里没有说过某项决定，不要在 Spec 里擅自发明；确有关键未决项时，标为 `Open / Blocking` 并交回用户。
+2. **先定接缝（Seams），再写正文**：在生成正式 Spec 前，先列出最小数量的可验证接缝（UI 交互入口、API/状态边界、关键组件测试接缝、视觉验收视口），优先复用现有接缝，向用户确认一次。
+3. **一份 Spec 等于一个决策记录**：保留“选了什么、为什么、明确拒绝了什么、不做哪些事（Out of Scope）”，让从未看过 `/FPA` 对话的后续会话也能无歧义执行。
+4. **不写业务代码**：`/FPATS` 只产出并发布正式需求规格，不启动实施。
+5. **外部发布必须经用户确认**：向 GitHub / Linear / Jira 等真实 Issue Tracker 创建或更新 Issue 前，先展示完整草案（标题、标签、正文摘要），获得用户确认后再执行。
+6. **诚实报告能力**：未配置 Tracker 或当前 Agent 无写入权限时，明确说明并降级为本地 Markdown 文件，绝不虚报已发布。
+
+## 1. 读取并校验输入
+
+优先定位以下来源（若用户显式传入路径、Issue 编号或 URL，优先读取该参数）：
+1. `docs/PROJECT_PLAN_INDEX.md`（并按索引读取 `PRODUCT_BRIEF.md`、`DESIGN_DIRECTIONS.md`、`DESIGN_SYSTEM.md`、`FRONTEND_ARCHITECTURE.md`、`IMPLEMENTATION_PLAN.md`、`ACCEPTANCE_CHECKLIST.md`）；
+2. `docs/FRONTEND_PLAN.md`（小型项目）；
+3. 当前会话中已确认的补充决策。
+
+检查状态：
+- `approved`：直接进入第 2 步；
+- `ready-for-review`：可生成草案并提示用户一并确认；若有关键未决项（例如视觉方向未选定），先标出阻塞项；
+- `draft`：说明方案尚未成熟，建议先回 `/FPA` 确认，不要把草稿伪装成正式规格发布。
+
+若项目内同时存在术语表（`GLOSSARY.md` / `CONTEXT.md`）或 ADR，引用其既定术语与决策编号，不另造同义词。
+
+## 2. 确认测试与验收接缝（Seams）
+
+在写入最终 Spec 前，用极简列表向用户提出接缝确认：
+- **核心验证接缝**（理想情况下 1–3 个高层接缝，例如：关键用户流程 E2E、状态层/API 契约边界、桌面/窄屏视觉基线）；
+- **既有接缝复用说明**（沿用仓库已有的测试框架、Playwright、Storybook 或 lint/typecheck）；
+- **拟发布目标**（已配置的 Issue Tracker + 目标仓库/项目 + 标签；若未配置则说明将写入本地路径 `docs/specs/<slug>.md`）。
+
+只有用户确认（或明确表示“按推荐直接发布”）后，才进入第 4 步发布。
+
+## 3. 生成正式需求规格（Spec）
+
+优先使用本 Skill 附带的 `templates/FORMAL_SPEC.md`，确保内容精炼、自包含且与方案包保持 1:1 稳定 ID 引用。必须包含：
+1. **背景与目标**：产品目标、目标用户、核心任务、成功标准；
+2. **范围边界**：Must / Should / Later / Out of Scope（清晰列出“明确不做”）；
+3. **关键决策记录（Decision Record）**：引用 `DEC-XX`，说明最终选择、理由、明确放弃的备选方案；
+4. **选定设计与质量约束**：设计方向、HTML Preview 路径、核心 Design Token 约束、通用质量基线引用及项目级增量/例外；
+5. **架构与边界**：技术栈、路由、组件分层、状态/数据流、真实 API vs Mock 边界；
+6. **测试与验收接缝（Agreed Seams）**：已确认的验证接缝与对应 `ACCEPTANCE_CHECKLIST` 项；
+7. **已知风险、假设与未决问题**：明确标记哪些是事实、哪些是假设。
+
+## 4. 发布到 Issue Tracker 或本地降级
+
+### 情况 A：已配置真实 Issue Tracker（GitHub / Linear / 等）
+1. 确认工具具备创建 Issue 权限且目标仓库/项目、标签词表已明确；
+2. 将整份 Spec 作为**单个 Issue** 发布（建议标签：`spec` / `ready-for-split`，若仓库有自定义词表则优先沿用）；
+3. 返回 Issue 编号与链接。
+
+### 情况 B：无外部 Tracker 或无写入权限
+1. 将规格写入 `docs/specs/<feature-slug>.md`（若用户指定了 `.scratch/` 则遵从其约定）；
+2. 在 `docs/PROJECT_PLAN_INDEX.md` 中新增/更新 `Formal Spec` 路径与状态（`published` 或 `draft-local`）。
+
+## 5. 输出与交接
+
+完成后给出简洁摘要：
+- Spec 标题、存储位置（Issue 链接或本地文件路径）与状态；
+- 已锁定的关键决策与 Seams 数量；
+- 是否仍存在未决阻塞项；
+- 明确的下一步指引：运行 `/FPATD`（可传入刚生成的 Spec 编号或路径），将该规格拆解为多个带依赖关系的单会话可执行任务。
+
+## 6. 反模式
+
+- 在 `/FPATS` 里重新发起一轮产品访谈；
+- 把方案包里的推荐项未经确认写成“已决定”；
+- 直接把 Spec 拆成几十条任务（拆分是 `/FPATD` 的职责）；
+- 未确认 Seams 就强行发布到外部 Tracker；
+- 把本地 Markdown 谎称已发布到 GitHub/Linear。

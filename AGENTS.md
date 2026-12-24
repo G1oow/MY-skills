@@ -1,6 +1,8 @@
 # 项目约定（AGENTS.md）
 
-本仓库维护 Agent 技能，目前仅包含 `release-notes`（见 `release-notes/SKILL.md`）。
+本仓库维护 Agent 技能，目前包含 `release-notes`（见 `release-notes/SKILL.md`）与 `frontend-product-architect` 前端产品架构四命令技能包（`fpa` / `fpats` / `fpatd` / `fpado`，见 `frontend-product-architect/README.md`）。
+
+`frontend-product-architect` 的质量基线唯一来源是其 `skills/fpa/references/FRONTEND_QUALITY_STANDARD.md`；修改后运行 `node frontend-product-architect/scripts/check-quality-standard-sync.mjs`（或追加 `--sync`）保持 `fpado` 副本一致。
 
 ## 渲染示例 note
 
