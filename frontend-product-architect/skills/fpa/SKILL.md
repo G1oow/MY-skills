@@ -235,8 +235,9 @@ FPA 交付时默认标记为 `ready-for-review`，只有用户已明确确认完
 **停止点：** 方案包完成并交付后，停止正式产品编码，不自动执行后续阶段。
 
 **下一步引导（方案确认后必须给出）：** 根据 `PROJECT_PLAN_INDEX.md` 的 scope tier 与方案体量，向用户说明 `/FPATD` 与 `/FPATS` 的区别并给出**一个明确推荐**（附理由），由用户选择后再进入下一阶段：
-- `/FPATS`：把已确认方案冻结为一份正式需求规格（Formal Spec / Decision Record），确认测试/验收接缝后发布到 Issue Tracker 或 `docs/specs/`；
-- `/FPATD`：把方案或 Spec 拆成带真实 `Blocked by` 依赖的单会话纵向 Ticket，发布到 Issue Tracker 或 `docs/tickets/`。
+- `/FPATS`：把已确认方案冻结为一份正式需求规格（Formal Spec / Decision Record），确认测试/验收接缝后发布——Tracker 可用且用户确认时**提交 1 个 Spec Issue**，否则写本地 `docs/specs/<slug>.md`；
+- `/FPATD`：把方案或 Spec 拆成带真实 `Blocked by` 依赖的单会话纵向 Ticket，然后 Tracker 可用且用户确认时**为每个 Ticket 各提交 1 个 Issue**（尽量建立 blocking 关系），否则写本地 `docs/tickets/<NN>-<slug>.md`；
+- **向用户讲清提交 Issue 的行为**：两者都可能在 Issue Tracker 创建 Issue（`/FPATS` 1 个 Spec Issue；`/FPATD` 每个 Ticket 1 个 Issue），发布前都先展示草案/清单并取得确认；未配置 Tracker 或无写权限时只写本地文件，不虚报已发布。
 
 | 项目规模 | 推荐路径 | 推荐理由与另一选项的适用条件 |
 |---|---|---|
@@ -265,6 +266,7 @@ FPA 交付时默认标记为 `ready-for-review`，只有用户已明确确认完
 - 生成空洞、互相矛盾或无法执行的文档；
 - 把未验证的文件、预览或测试说成已完成；
 - 为了凑齐标准档文档而拆分，或把通用质量基线整份抄进项目文档。
+- 只笼统说“发布到 Issue Tracker”而不说明会创建几个 Issue、是否需用户确认、无 Tracker 时如何本地降级；
 
 ## 9. 对话风格
 

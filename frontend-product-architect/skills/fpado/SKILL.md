@@ -205,8 +205,8 @@ description: 触发词：/FPADO、按已确认方案开始实现、执行单个 
 7. **未完成/风险**：缺少的 API、凭据、真实数据、未验证项目和已知问题；
 8. **方案包更新**：哪些项目文档已同步。
 9. **下一步引导**：给出**一个明确推荐**（附理由）并交给用户选择，不自动继续：
-   - 单 Ticket 模式：指向下一个 `frontier` Ticket（读 `docs/tickets/INDEX.md` 或 Tracker 中无未完成 `Blocked by` 的任务）并给出 `/FPADO <ticket>` 命令；若剩余工作还没有 Ticket，按项目规模推荐 `/FPATD`（中型、决策已集中）或 `/FPATS` → `/FPATD`（大型、跨团队或需正式规格 / Tracker 发布）；
-   - 全方案模式：全部完成并验证则说明可收尾；仍有跨会话未完成工作时，按 `PROJECT_PLAN_INDEX.md` 的 scope tier 推荐 `/FPATD`（`standard`）或 `/FPATS` → `/FPATD`（大型 / 跨团队 / 需正式规格），并列出当前可立即开始的 frontier 项。
+   - 单 Ticket 模式：指向下一个 `frontier` Ticket（读 `docs/tickets/INDEX.md` 或 Tracker 中无未完成 `Blocked by` 的任务）并给出 `/FPADO <ticket>` 命令；若剩余工作还没有 Ticket，按项目规模推荐 `/FPATD`（中型、决策已集中）或 `/FPATS` → `/FPATD`（大型、跨团队或需正式规格 / Tracker 发布），并说明提交 Issue 行为：`/FPATS` 提交 1 个 Spec Issue，`/FPATD` 每个 Ticket 各 1 个 Issue，发布前需用户确认、无 Tracker 时只写本地文件；
+   - 全方案模式：全部完成并验证则说明可收尾；仍有跨会话未完成工作时，按 `PROJECT_PLAN_INDEX.md` 的 scope tier 推荐 `/FPATD`（`standard`）或 `/FPATS` → `/FPATD`（大型 / 跨团队 / 需正式规格），讲清 Issue 数量（`/FPATS` 1 个 Spec Issue；`/FPATD` 每个 Ticket 1 个）与确认/本地降级规则，并列出当前可立即开始的 frontier 项。
    - 未完成的验收项与阻塞风险逐条列出；需要改动已确认决策时，引导回到 `/FPA` 确认而不是在实施中自行决定。
 
 不要宣称已部署、推送、发布或完成真实外部操作，除非实际执行并获得成功结果。对尚未验证的内容直接标注。
