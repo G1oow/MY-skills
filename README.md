@@ -26,7 +26,7 @@
 
 ## product-architect
 
-当前版本 **2.0.0**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与平台 Preview 规范，并按项目规模裁剪流程。
+当前版本 **3.0.0**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与平台 Preview 规范，并按项目规模裁剪流程。
 
 | 命令 | Skill | 职责 |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # Product Architect — Four-command Skill Pack
 
-Version: **2.0.0**
+Version: **3.0.0**
 
 This package separates discovery/planning, formal spec freezing, multi-session task decomposition, and implementation into four independently invokable Skills. It is **platform-agnostic**: the same workflow covers Web products, mobile apps, desktop apps, mini-programs and other front-end surfaces. Instead of relying on bloated fill-in-the-blank templates, it drives quality through **concise cross-platform engineering standards**, **platform preview specs**, plus **compact golden examples** (plan-summary and ticket examples), keeping only the 3 minimal contract templates needed for cross-session handoff.
 
