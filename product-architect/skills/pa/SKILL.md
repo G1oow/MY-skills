@@ -186,7 +186,7 @@ description: 触发词：/PA、产品方案规划、产品发现与架构设计�
 
 ### 6.3 方案包索引与状态
 
-生成 `docs/PROJECT_PLAN_INDEX.md`。方案版本独立于技能包版本，从 1 开始或沿用已有版本规则。范围、设计、架构或验收条件实质变化时递增，追加变更摘要与受影响的 DEC / AC ID，重新核对审批状态和关联 Spec、Ticket。进度更新不改变方案版本。
+生成 `docs/PROJECT_PLAN_INDEX.md`。方案版本、状态标记与下游门禁统一按 `references/PLAN_HANDOFF.md` 执行（本技能是该参考的唯一来源）。
 
 至少记录：
 - Project name / generated date / plan version；
@@ -199,11 +199,11 @@ description: 触发词：/PA、产品方案规划、产品发现与架构设计�
 - Implementation entry point：`/PADO`；
 - Constraints、known risks 和未决阻塞项。
 
-`/PA` 交付时默认标记为 `ready-for-review`，只有用户已明确确认完整方案时才标记 `approved`。不要把 Agent 的推荐伪装成用户的确认。
+不要把 Agent 的推荐伪装成用户的确认。
 
 ### 6.4 用户确认
 
-呈现一份简洁的方案摘要：产品范围、平台与 Preview 形态、已选设计方向、架构推荐、交付文档、关键假设、阻塞问题和实施风险。用户确认后，将 `PROJECT_PLAN_INDEX.md` 更新为 `approved`。如果用户说“按你的推荐定”，可将明确推荐项记录为用户授权采用的决策。
+呈现一份简洁的方案摘要：产品范围、平台与 Preview 形态、已选设计方向、架构推荐、交付文档、关键假设、阻塞问题和实施风险。用户确认后，将 `PROJECT_PLAN_INDEX.md` 更新为 `approved`；确认与用户授权规则见 `references/PLAN_HANDOFF.md`。
 
 **停止点：** 方案包完成并交付后，停止正式产品编码，不自动执行后续阶段。
 
