@@ -253,7 +253,7 @@ design-previews/
 
 **停止点：** 方案包完成并交付后，停止正式产品编码，不自动执行后续阶段。
 
-**下一步引导（方案确认后必须给出）：** 读取 `references/NEXT_STEP_ROUTING.md`，按 `PROJECT_PLAN_INDEX.md` 的 scope tier 说明 `/PADO`、`/PATD`、`/PATS` 的区别与 Issue 提交行为，给出**一个明确推荐**（附理由，写明 scope tier 与另一选项的适用条件）后由用户选择，不自动进入下一阶段；用户已明确指定 `/PATS` 或 `/PATD` 时遵从其选择，不重复劝说。
+**下一步引导（方案确认后必须给出）：** 读取 `references/NEXT_STEP_ROUTING.md`，按 `PROJECT_PLAN_INDEX.md` 的 scope tier 说明 `/PADO`、`/PATD`、`/PATS` 的区别与 Issue 提交行为，给出**一个明确推荐**（附理由，写明 scope tier 与另一选项的适用条件）后由用户选择，不自动进入下一阶段；用户已明确指定 `/PATS` 或 `/PATD` 时遵从其选择，不重复劝说。**任何外部 Issue 发布前必须经用户确认；未配置 Tracker 或无写权限时只写本地文件，不虚报已发布。**
 
 ## 7. 规范驱动写作（去公式化模板）
 

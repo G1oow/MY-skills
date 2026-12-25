@@ -1,12 +1,12 @@
 # Next-Step Routing — `/PADO`, `/PATD`, `/PATS`
 
-> `/PA` 与 `/PADO` 共用的下一步路线推荐规则唯一来源（本文件在引用它的技能中随包携带字节一致副本；不要在 SKILL.md 中复述）。
+> `/PA` 与 `/PADO` 共用的下一步路线推荐规则唯一来源（由 `skills/pa/references/` 统一维护，随共享参考同步到携带副本的技能，如 `pado`；不要在 SKILL.md 中复述）。
 
 ## 命令分工
 
 - `/PADO`：在当前会话执行已确认方案；或传入 Ticket（`/PADO <ticket>`）执行一个单会话纵向切片。
-- `/PATD`：把方案或正式 Spec 拆成适配单会话的纵向 Ticket（带真实 `Blocked by` 依赖），发布到 Issue Tracker 或本地 `docs/tickets/<NN>-<slug>.md`；每个 Ticket 各创建 1 个 Issue。
-- `/PATS`：把已确认方案冻结为一份正式需求规格（Formal Spec / Decision Record），确认测试/验收接缝后发布到 Issue Tracker 或本地 `docs/specs/<slug>.md`；创建 1 个 Spec Issue。
+- `/PATD`：把方案或正式 Spec 拆成适配单会话的纵向 Ticket（带真实 `Blocked by` 依赖），发布到 Issue Tracker 或本地 `docs/tickets/<NN>-<slug>.md`。
+- `/PATS`：把已确认方案冻结为一份正式需求规格（Formal Spec / Decision Record），确认测试/验收接缝后发布到 Issue Tracker 或本地 `docs/specs/<slug>.md`。
 
 ## 按 scope tier 推荐
 

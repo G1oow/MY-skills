@@ -1,6 +1,6 @@
 # Product Architect — Four-command Skill Pack
 
-Version: **3.0.0**
+Version: **3.0.1**
 
 This package separates discovery/planning, formal spec freezing, multi-session task decomposition, and implementation into four independently invokable Skills. It is **platform-agnostic**: the same workflow covers Web products, mobile apps, desktop apps, mini-programs and other front-end surfaces. Instead of relying on bloated fill-in-the-blank templates, it drives quality through **concise cross-platform engineering standards**, **platform preview specs**, plus **compact golden examples** (plan-summary and ticket examples), keeping only the 3 minimal contract templates needed for cross-session handoff.
 
@@ -96,10 +96,10 @@ The two scripts are the manual gate for this package; run them before committing
 Structural scripts cannot catch a model misreading a skill, so keep this check lightweight: after a behavioral change (not needed for doc-only edits), run one short scenario in a temporary project and inspect the artifacts.
 
 1. **Small Web revamp** — run `/PA` on a one-line brief (e.g. add a status filter and bulk archive to an existing list page), confirm the plan, then run `/PADO`:
-   - `docs/PROJECT_PLAN_INDEX.md` records Project profile `Platform: Web` and transitions `ready-for-review` → `approved`;
+   - `/PA` records Project profile `Platform: Web` in `docs/PROJECT_PLAN_INDEX.md` and, once you confirm the plan, moves its status from `ready-for-review` to `approved`;
    - `design-previews/` contains `index.html` plus independent direction HTML files, and `/PA` touched no production code;
    - `/PADO` reports validation tiers honestly, updates acceptance/implementation records, and ends with one clear next-step recommendation.
-2. **Mobile app brief** — run `/PA` only on an iOS/Android brief: each direction preview uses a phone shell with a tappable screen flow (not a web page), with one-line reasons for any platform preview spec deviation.
+2. **Mobile app brief** — run `/PA` only on an iOS/Android brief: each direction preview applies the normative phone-shell screen flow (not a web page), with one-line reasons for any quality-focus deviations.
 
 ## Migration from 2.x
 
