@@ -2,12 +2,13 @@
 
 > PA 项目方案包的唯一入口。`/PADO`、`/PATS`、`/PATD` 优先读取本文件定位其余文档，并按状态执行。
 
-> 模板说明：本文件仅作骨架；按项目实际填写，删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：3.0.1（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）。
+> 模板说明：本文件仅作骨架；按项目实际填写，删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：3.1.0（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）。
 
 ## Project metadata
 - Project name:
 - Generated date:
-- Plan version:
+- Plan version: 1
+- Revision history (version, changed DEC / AC IDs, summary):
 - Project type:
 - Scope tier: small / standard / large
 - Existing project or greenfield:
@@ -27,6 +28,8 @@
 - User approval / decision note:
 
 ## Selected design
+- Design approach: reuse / single / compare
+- Reused component or behavior (reuse only):
 - Selected direction:
 - Preview entry: `design-previews/index.html`
 - Preview 形态（页面 / 手机壳屏幕流 / 窗口壳）:
@@ -62,6 +65,7 @@
 | DEC-01 | | | |
 
 ## Scope boundaries
+- Acceptance criteria (AC ID and observable behavior, if inline):
 - Must:
 - Later:
 - Out of scope:

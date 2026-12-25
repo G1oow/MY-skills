@@ -26,11 +26,11 @@
 
 ## product-architect
 
-当前版本 **3.0.1**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与平台 Preview 规范，并按项目规模裁剪流程。
+当前版本 **3.1.0**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与平台 Preview 规范，并按项目规模裁剪流程。
 
 | 命令 | Skill | 职责 |
 | --- | --- | --- |
-| `/PA` | [`pa`](product-architect/skills/pa/SKILL.md) | 项目侦察与平台画像、渐进式访谈、2–3 个独立 HTML 视觉方向（按平台形态呈现）、架构与方案包；不写正式业务代码 |
+| `/PA` | [`pa`](product-architect/skills/pa/SKILL.md) | 项目侦察与平台画像、渐进式访谈、按需复用现有界面、生成单个原型或比较多个独立 HTML 方向、架构与方案包；不写正式业务代码 |
 | `/PATS` | [`pats`](product-architect/skills/pats/SKILL.md) | 把方案包冻结为正式需求规格（Decision Record），先确认测试/验收接缝，再发布到 Issue Tracker 或 `docs/specs/` |
 | `/PATD` | [`patd`](product-architect/skills/patd/SKILL.md) | 拆成适配单会话的纵向 Ticket，标注真实 `Blocked by` 依赖，确认粒度后发布到 Issue Tracker 或 `docs/tickets/` |
 | `/PADO` | [`pado`](product-architect/skills/pado/SKILL.md) | 按已确认方案或单个 Ticket 实施，按平台适配的方式运行检查与视觉审查、修复并同步交付记录 |
