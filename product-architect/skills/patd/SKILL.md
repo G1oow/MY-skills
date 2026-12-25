@@ -34,11 +34,15 @@ description: 触发词：/PATD、把方案拆成任务、纵向切片 Ticket、B
 2. `docs/PROJECT_PLAN_INDEX.md` 及关联文档（`IMPLEMENTATION_PLAN.md`、`DESIGN_SYSTEM.md`、`ARCHITECTURE.md`、`ACCEPTANCE_CHECKLIST.md`）；
 3. `docs/PLAN.md`（小型项目或合并文档的项目）；旧版路径 `docs/FRONTEND_PLAN.md`、`docs/FRONTEND_ARCHITECTURE.md` 存在时按同义文档读取。
 
+核对当前方案与 Spec 的来源版本。发现冲突时先核对受影响的决策，暂停冲突部分。每份本地或远端 Ticket 都使用 `# T01: 标题` 格式和模板头字段，写入当前 `Source plan version`，列出相关 DEC / AC ID。旧方案缺版本时写 unknown 并注明核对依据。复用模式引用现有组件或验收行为，省略预览路径。
+
 从 Project profile 读取 Platform 与可用验证工具：Ticket 的验收描述使用该平台的真实语言（页面视口 / 屏幕流 / 窗口与快捷键），不要把 Web 的验收方式套到移动 App 或桌面端上。
 
 若项目尚未经过 `/PA` 或方案处于明显 `draft` 且核心架构/视觉未决，指出风险并建议先完成确认再拆分。若代码库可访问，可轻量核对现有文件结构以确定合理的 prefactoring 切片。
 
 ## 2. 拆解为 Tracer Bullet Tickets
+
+若索引已包含完整小型方案，直接引用该索引的具体章节。仅外部 Issue 可验证的前置依赖须在解决前标为 blocked，核实后再转为 ready-for-agent。
 
 为每个 Ticket 整理：
 - **编号与短标题**：如 `T01`、`T02`…（短小、面向用户可见行为或可验证能力）；
@@ -67,6 +71,8 @@ Ticket 密度与范例参考 `references/GOLDEN_EXAMPLE.md`。
 
 ## 4. 发布 Tickets
 
+以项目、功能和稳定 Ticket ID 对照已有发布记录，重试先核实远端结果。每创建一项立即记录 ID 与 URL 到方案索引的 Ticket Breakdown 或其引用的映射表。已发布项复用，更新前确认变更，无法唯一定位时暂停该项。
+
 ### 情况 A：真实 Issue Tracker（GitHub / Linear / 等）
 1. 为每个 Ticket 创建独立 Issue，优先使用平台原生的 blocking / sub-issue 关系连接依赖；若平台不支持，则在正文中明确写入 `Blocked by: #<id>`；
 2. 默认添加 `ready-for-agent`（或仓库既定标签词表）；
@@ -75,8 +81,10 @@ Ticket 密度与范例参考 `references/GOLDEN_EXAMPLE.md`。
 ### 情况 B：本地 Markdown 降级（默认无外部 Tracker）
 1. 使用本 Skill 附带的 `templates/TICKET.md`，按依赖拓扑从前到后生成一任务一文件：
   - 推荐路径：`docs/tickets/<NN>-<slug>.md`（或用户指定的 `.scratch/<feature>/issues/<NN>-<slug>.md`）；
-2. 同时生成总览索引 `docs/tickets/INDEX.md`，包含依赖关系图（简单文本/DAG 表格）、`frontier` 可立即开始的任务以及状态列（`todo` / `in-progress` / `done` / `blocked`）；
+2. 同时生成总览索引 `docs/tickets/INDEX.md`，包含依赖关系图（简单文本/DAG 表格）、`frontier` 可立即开始的任务以及状态列（`ready-for-agent`（旧版 todo） / `in-progress` / `done` / `blocked`）；
 3. 更新 `docs/PROJECT_PLAN_INDEX.md` 的 `Ticket Breakdown` 入口。
+
+本地输出后，从项目根目录运行 `node <patd技能目录>/scripts/check-handoff.mjs docs/PROJECT_PLAN_INDEX.md docs/tickets`（路径按实际替换）。检查版本、依赖图和可开工任务。失败时修复或报告具体阻塞，缺少 Node 时手动核对。
 
 ## 5. 输出与交接
 

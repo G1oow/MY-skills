@@ -28,6 +28,8 @@ description: 触发词：/PATS、固化正式需求规格、Formal Spec / Decisi
 3. 旧版路径 `docs/FRONTEND_PLAN.md`、`docs/FRONTEND_ARCHITECTURE.md`（存在时按同义文档读取）；
 4. 当前会话中已确认的补充决策。
 
+记录索引中的 Plan version。旧方案缺版本时写 unknown 并核对原文。既有 Spec 的来源版本变化时，对照变更记录更新相关决策与验收项。复用已有界面时，以页面或组件路径代替下文的 Preview 字段。
+
 检查状态：
 - `approved`：直接进入第 2 步；
 - `ready-for-review`：可生成草案并提示用户一并确认；若有关键未决项（例如视觉方向未选定），先标出阻塞项；
@@ -62,7 +64,7 @@ description: 触发词：/PATS、固化正式需求规格、Formal Spec / Decisi
 ### 情况 A：已配置真实 Issue Tracker（GitHub / Linear / 等）
 1. 确认工具具备创建 Issue 权限且目标仓库/项目、标签词表已明确；
 2. 将整份 Spec 作为**单个 Issue** 发布（建议标签：`spec` / `ready-for-split`，若仓库有自定义词表则优先沿用）；
-3. 返回 Issue 编号与链接。
+3. 返回 Issue 编号与链接并回写索引的 Formal Spec。重试前按索引或项目与规格标识查找已有 Issue，结果不确定时先核实，确认更新范围后复用原 Issue。
 
 ### 情况 B：无外部 Tracker 或无写入权限
 1. 将规格写入 `docs/specs/<feature-slug>.md`（若用户指定了 `.scratch/` 则遵从其约定）；
