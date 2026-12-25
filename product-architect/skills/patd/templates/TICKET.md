@@ -17,7 +17,7 @@ Describe the end-to-end user-observable or independently verifiable behavior thi
 - Design preview: `design-previews/<file>.html` (relevant section: )
 - Design tokens: `docs/DESIGN_SYSTEM.md` 或 `docs/PLAN.md` (section: )
 - Architecture / routes / navigation: `docs/ARCHITECTURE.md` 或 `docs/PLAN.md` (section: )
-- Quality baseline: skill `references/QUALITY_STANDARD.md` (key dimensions for this slice: ) + platform preview spec `references/platforms/<platform>.md`（适用时）+ 项目级增量/例外（如有）
+- Quality baseline: `pa` / `pado` 技能携带的 `references/QUALITY_STANDARD.md` (key dimensions for this slice: ) + platform preview spec `references/platforms/<platform>.md`（适用时）+ 项目级增量/例外（如有）；未安装时写 `unavailable`
 - Related IDs: `DEC-XX`, `SEAM-XX`, `AC-XX`
 
 ## Definition of Done

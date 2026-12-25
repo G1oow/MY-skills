@@ -43,7 +43,7 @@
 - Selected design direction:
 - Reference HTML Preview: `design-previews/<file>.html`（Preview 形态: 页面 / 手机壳屏幕流 / 窗口壳）
 - Design System: `docs/DESIGN_SYSTEM.md`（或 `docs/PLAN.md` 对应章节）
-- Quality baseline: skill `references/QUALITY_STANDARD.md`（不在项目内拷贝）+ 平台 Preview 规范 `references/platforms/<platform>.md` + 项目级增量/例外（位置或 `none`）
+- Quality baseline: `pa` / `pado` 技能携带的 `references/QUALITY_STANDARD.md`（不在项目内拷贝）+ 平台 Preview 规范 `references/platforms/<platform>.md` + 项目级增量/例外（位置或 `none`）；未安装对应技能时写 `unavailable`
 - Key non-negotiable experience constraints (layout adaptation, density, typography, icons, states):
 
 ## 5. Architecture & Data Boundaries
