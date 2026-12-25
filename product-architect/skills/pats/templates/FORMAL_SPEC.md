@@ -4,7 +4,7 @@
 > Status: `spec-draft` / `spec-published`
 > Source plan version: `<version>`
 > Target Tracker / Location: `<GitHub Issue # / Linear ID / docs/specs/<slug>.md>`
-> 模板说明：本文件仅作骨架；按项目实际填写，删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：3.0.0（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）。
+> 模板说明：本文件仅作骨架；按项目实际填写，删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：3.0.1（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）。
 
 > 文档路径按实际存在的文件引用；缺少独立文档时回退到 `docs/PLAN.md` 对应章节，不要编造空文件。
 
@@ -43,7 +43,7 @@
 - Selected design direction:
 - Reference HTML Preview: `design-previews/<file>.html`（Preview 形态: 页面 / 手机壳屏幕流 / 窗口壳）
 - Design System: `docs/DESIGN_SYSTEM.md`（或 `docs/PLAN.md` 对应章节）
-- Quality baseline: skill `references/QUALITY_STANDARD.md`（不在项目内拷贝）+ 平台 Preview 规范 `references/platforms/<platform>.md` + 项目级增量/例外（位置或 `none`）
+- Quality baseline: `pa` / `pado` 技能携带的 `references/QUALITY_STANDARD.md`（不在项目内拷贝）+ 平台 Preview 规范 `references/platforms/<platform>.md` + 项目级增量/例外（位置或 `none`）；未安装对应技能时写 `unavailable`
 - Key non-negotiable experience constraints (layout adaptation, density, typography, icons, states):
 
 ## 5. Architecture & Data Boundaries

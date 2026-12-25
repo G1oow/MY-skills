@@ -26,7 +26,7 @@
 
 ## product-architect
 
-当前版本 **3.0.0**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与平台 Preview 规范，并按项目规模裁剪流程。
+当前版本 **3.0.1**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与平台 Preview 规范，并按项目规模裁剪流程。
 
 | 命令 | Skill | 职责 |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ Copy-Item -Recurse .\release-notes "$HOME\.agents\skills\release-notes"
 cp -R ./release-notes ~/.agents/skills/release-notes
 ```
 
-`product-architect` 需把 `skills/` 下的四个目录分别复制到技能目录，保持各自的 `SKILL.md` 与 `references/`、`templates/` 同级：
+`product-architect` 需把 `skills/` 下的四个目录复制到同一技能目录，保持各自的 `SKILL.md` 与 `references/`、`templates/` 同级（`pa`、`pado` 自带共享参考副本；`pats`、`patd` 单独安装时质量基线引用标为 `unavailable`，详见包内 README）：
 
 ```powershell
 # Windows
@@ -87,9 +87,11 @@ done
 修改 `product-architect` 后运行以下两条命令，二者是技能包的提交门禁（需要 Node.js）：
 
 ```bash
-node product-architect/scripts/check-quality-standard-sync.mjs   # 校验质量基线与平台 Preview 规范副本字节一致，加 --sync 同步
+node product-architect/scripts/check-quality-standard-sync.mjs   # 校验共享参考副本（质量基线、平台 Preview 规范、下一步路由）字节一致，加 --sync 同步
 node product-architect/scripts/verify-pack.mjs                   # 校验 VERSION、README 版本、frontmatter、模板版本与包内路径引用
 ```
+
+结构脚本通过后，如修改了技能行为，按包内 README 的 Manual behavior smoke check 跑一个短场景验证交接产物。
 
 ## 仓库结构
 

@@ -5,7 +5,7 @@
 - Blocked by: `None (can start immediately)` or `<T01, T02 / #issue>`
 - Blocks: `<T03 / #issue>` or `None`
 - Target session budget: 1 fresh `/PADO` session（≤ 3 个主要页面/屏幕/窗口或组件区域 · ≤ 2 个 AC · 无新架构决策）
-- 模板说明：本文件仅作骨架；按实际填写并删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：3.0.0（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）
+- 模板说明：本文件仅作骨架；按实际填写并删除不适用的行与章节，禁止保留空字段或占位内容。模板版本：3.0.1（与包 `VERSION` 同步，由 `scripts/verify-pack.mjs` 校验）
 
 ## What it delivers (vertical slice)
 Describe the end-to-end user-observable or independently verifiable behavior this ticket makes work. Do not write a horizontal layer-by-layer checklist.
@@ -17,7 +17,7 @@ Describe the end-to-end user-observable or independently verifiable behavior thi
 - Design preview: `design-previews/<file>.html` (relevant section: )
 - Design tokens: `docs/DESIGN_SYSTEM.md` 或 `docs/PLAN.md` (section: )
 - Architecture / routes / navigation: `docs/ARCHITECTURE.md` 或 `docs/PLAN.md` (section: )
-- Quality baseline: skill `references/QUALITY_STANDARD.md` (key dimensions for this slice: ) + platform preview spec `references/platforms/<platform>.md`（适用时）+ 项目级增量/例外（如有）
+- Quality baseline: `pa` / `pado` 技能携带的 `references/QUALITY_STANDARD.md` (key dimensions for this slice: ) + platform preview spec `references/platforms/<platform>.md`（适用时）+ 项目级增量/例外（如有）；未安装时写 `unavailable`
 - Related IDs: `DEC-XX`, `SEAM-XX`, `AC-XX`
 
 ## Definition of Done

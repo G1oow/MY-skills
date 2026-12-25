@@ -253,19 +253,7 @@ design-previews/
 
 **停止点：** 方案包完成并交付后，停止正式产品编码，不自动执行后续阶段。
 
-**下一步引导（方案确认后必须给出）：** 根据 `PROJECT_PLAN_INDEX.md` 的 scope tier 与方案体量，向用户说明 `/PATD` 与 `/PATS` 的区别并给出**一个明确推荐**（附理由），由用户选择后再进入下一阶段：
-- `/PATS`：把已确认方案冻结为一份正式需求规格（Formal Spec / Decision Record），确认测试/验收接缝后发布——Tracker 可用且用户确认时**提交 1 个 Spec Issue**，否则写本地 `docs/specs/<slug>.md`；
-- `/PATD`：把方案或 Spec 拆成带真实 `Blocked by` 依赖的单会话纵向 Ticket，然后 Tracker 可用且用户确认时**为每个 Ticket 各提交 1 个 Issue**（尽量建立 blocking 关系），否则写本地 `docs/tickets/<NN>-<slug>.md`；
-- **向用户讲清提交 Issue 的行为**：两者都可能在 Issue Tracker 创建 Issue（`/PATS` 1 个 Spec Issue；`/PATD` 每个 Ticket 1 个 Issue），发布前都先展示草案/清单并取得确认；未配置 Tracker 或无写权限时只写本地文件，不虚报已发布。
-
-| 项目规模 | 推荐路径 | 推荐理由与另一选项的适用条件 |
-|---|---|---|
-| 小型（`small`，单会话可完成） | `/PADO` | 无需拆分；仅当用户明确要可追踪任务时才选 `/PATD` |
-| 中型（`standard`，跨会话但决策已集中） | `/PATD` → 每个 Ticket `/PADO <ticket>` | 直接拆成纵向切片即可；需要先对外冻结决策、确认验证接缝或发布正式规格时改选 `/PATS`（可再接 `/PATD`） |
-| 大型 / 跨团队 / 需正式规格或 Issue Tracker 发布 | `/PATS` → `/PATD` → 每个 Ticket `/PADO <ticket>` | 先用正式 Spec 固化决策与验证接缝，再拆分任务，保证多层交接可追溯 |
-
-- 推荐依据必须写明当前 scope tier；同时列出另一选项的适用条件，不替用户做最终选择。
-- 用户已明确指定 `/PATS` 或 `/PATD` 时直接遵从其选择，不重复劝说。
+**下一步引导（方案确认后必须给出）：** 读取 `references/NEXT_STEP_ROUTING.md`，按 `PROJECT_PLAN_INDEX.md` 的 scope tier 说明 `/PADO`、`/PATD`、`/PATS` 的区别与 Issue 提交行为，给出**一个明确推荐**（附理由，写明 scope tier 与另一选项的适用条件）后由用户选择，不自动进入下一阶段；用户已明确指定 `/PATS` 或 `/PATD` 时遵从其选择，不重复劝说。**任何外部 Issue 发布前必须经用户确认；未配置 Tracker 或无写权限时只写本地文件，不虚报已发布。**
 
 ## 7. 规范驱动写作（去公式化模板）
 

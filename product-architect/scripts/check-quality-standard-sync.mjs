@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Keeps every skill's copies of the shared quality baseline (QUALITY_STANDARD.md)
-// and the platform preview specs (platforms/*.md) byte-identical to the single source of
-// truth shipped with /PA.
+// Keeps every skill's copies of the shared references — the quality baseline
+// (QUALITY_STANDARD.md), next-step routing (NEXT_STEP_ROUTING.md) and the platform
+// preview specs (platforms/*.md) — byte-identical to the single source of truth
+// shipped with /PA.
 //
 // Copies are discovered: every skill other than pa whose SKILL.md references
 // references/QUALITY_STANDARD.md must ship identical copies of every shared file.
@@ -34,7 +35,7 @@ if (!existsSync(platformsDir)) {
   process.exit(2);
 }
 const platforms = readdirSync(platformsDir).filter((name) => name.endsWith(".md")).sort();
-const sharedFiles = ["QUALITY_STANDARD.md", ...platforms.map((name) => `platforms/${name}`)];
+const sharedFiles = ["QUALITY_STANDARD.md", "NEXT_STEP_ROUTING.md", ...platforms.map((name) => `platforms/${name}`)];
 if (platforms.length === 0) {
   console.error("[quality-standard-sync] no platform preview spec found under skills/pa/references/platforms");
   process.exit(2);
@@ -76,7 +77,7 @@ for (const skill of targetSkills) {
 }
 
 if (drift && !sync) {
-  console.error(`[quality-standard-sync] Run with --sync to copy skills/${sourceSkill}/references/{QUALITY_STANDARD.md,platforms/*.md} into stale or missing copies.`);
+  console.error(`[quality-standard-sync] Run with --sync to copy skills/${sourceSkill}/references/{QUALITY_STANDARD.md,NEXT_STEP_ROUTING.md,platforms/*.md} into stale or missing copies.`);
   process.exit(1);
 }
 if (!drift) console.log(`[quality-standard-sync] OK: ${targetSkills.length} skill copy(ies) match skills/${sourceSkill}/references (${sharedFiles.length} shared file(s))`);
