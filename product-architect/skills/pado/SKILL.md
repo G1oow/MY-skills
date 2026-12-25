@@ -46,12 +46,7 @@ description: 触发词：/PADO、按已确认方案开始实现、执行单个 T
 - 实施任务、依赖关系、优先级、里程碑和 Definition of Done；
 - 验收标准、风险、假设和例外。
 
-检查 `PROJECT_PLAN_INDEX.md` 的状态：
-- `approved`：可按范围直接执行；
-- `ready-for-review`：只直接执行 `confirmed`（用户已确认）的决策。若准备采用任何 `recommended`（Agent 推荐）项，先一次性列出「本次拟采用的推荐决策清单」（范围、设计方向、架构、Token 等），取得用户一句话确认后才能落地；若仍有关键设计/架构决策未选定，先暂停该部分，只问最关键的一个问题；
-- `draft`：先指出方案尚未成熟，不能猜测关键决策。可执行明确无争议的准备工作，但不要进行大规模实现；建议先回到 `/PA` 完成方案确认。
-
-用户明确说“按目前方案开始做”或已确认推荐决策清单后，不要重复要求确认。
+检查 `PROJECT_PLAN_INDEX.md` 的 Plan version 与状态：版本核对、状态门禁与用户授权按 `references/PLAN_HANDOFF.md` 执行。
 
 ### 1.2 处理缺少或冲突的文档
 
@@ -65,8 +60,7 @@ description: 触发词：/PADO、按已确认方案开始实现、执行单个 T
 
 当用户显式传入 Ticket 参数（如 `/PADO T01`、Issue 编号/URL 或 `docs/tickets/01-*.md`）时：
 1. 读取当前索引的方案版本、审批状态、变更摘要及该 Ticket、其 `Minimal context to read` 指向的文档段落及必要的仓库源码，避免无谓加载整套方案包；
-   - 编码前比较 Ticket 的 Source plan version 与当前 Plan version。版本变化或缺失时，核对引用的决策、验收项、设计与依赖。证据充分且无影响时记录依据并同步来源版本，旧方案无版本时记录手工核对结果。不得仅改版本绕过核对。
-   - 若冲突或无法确认影响，暂停此任务并列出需更新的内容。按已确认的变更修订任务，未确认的范围交回用户。远端更新需授权。
+   - 编码前按 `references/PLAN_HANDOFF.md` 比较并核对 Ticket 的 Source plan version 与当前 Plan version；冲突或无法确认影响时暂停此任务并列出需更新的内容，按已确认的变更修订任务，未确认的范围交回用户。
 2. 先核对 `Blocked by` 前置任务是否已完成；若存在未完成的硬阻塞，说明阻塞项并暂停，不强行绕过；
 3. 严格只实现该 Ticket 定义的纵向切片范围，把范围外发现记为 follow-up，不顺手吞并后续 Ticket；
 4. 完成验证后更新该 Ticket 的状态与 `Handoff log`（以及 `docs/tickets/INDEX.md` 或 Issue 状态），并在本 Ticket 边界处收尾，方便下一个全新会话直接接手 `frontier` 任务。
@@ -202,7 +196,7 @@ description: 触发词：/PADO、按已确认方案开始实现、执行单个 T
 - `DESIGN_SYSTEM.md` 记录实际实现与原规范之间的有意差异；
 - `IMPLEMENTATION_LOG.md` 记录进度、测试和决策。
 
-如果实际实现需要改变用户已确认的范围、设计或架构：先提出变更及影响；获得授权后更新方案文档、递增 Plan version 并记录受影响的 DEC / AC，再实施。紧急的小型技术适配可以先采用最小变更，但必须记录原因和后果。
+如果实际实现需要改变用户已确认的范围、设计或架构：先提出变更及影响；获得授权后按 `references/PLAN_HANDOFF.md` 更新方案文档与 Plan version（含受影响的 DEC / AC），再实施。紧急的小型技术适配可以先采用最小变更，但必须记录原因和后果。
 
 ## 8. 最终交付
 

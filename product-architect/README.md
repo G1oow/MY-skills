@@ -39,6 +39,7 @@ product-architect/
 │   │   │   ├── visual-exploration.md
 │   │   │   ├── QUALITY_STANDARD.md            # Single authoritative cross-platform baseline
 │   │   │   ├── NEXT_STEP_ROUTING.md           # Shared scale routing + Issue Tracker rules (/PA, /PADO)
+│   │   │   ├── PLAN_HANDOFF.md                # Shared plan version + status gate rules (all four commands)
 │   │   │   ├── platforms/
 │   │   │   │   ├── web.md
 │   │   │   │   ├── mobile-app.md
@@ -60,6 +61,7 @@ product-architect/
 │       └── references/                        # Synced copies for standalone install
 │           ├── QUALITY_STANDARD.md
 │           ├── NEXT_STEP_ROUTING.md
+│           ├── PLAN_HANDOFF.md
 │           └── platforms/{web,mobile-app,desktop}.md
 └── slash-commands/
     ├── PA.md
@@ -94,11 +96,11 @@ Use one Markdown file per ticket with a heading like `# T01: Search`, and list f
 
 Copy all four skill folders into the same Coding Agent Skills directory (e.g. `.agents/skills/{pa,pats,patd,pado}`), keeping each folder's `references/` and `templates/` alongside its `SKILL.md`. Optionally copy `slash-commands/*.md` into your agent's project command directory.
 
-`pa` and `pado` are self-contained and ship the shared references (`QUALITY_STANDARD.md`, `NEXT_STEP_ROUTING.md`, `platforms/*.md`). `pats` and `patd` do not carry copies; their templates point at the `pa`/`pado` skill copies. Installing `pats` or `patd` alone still produces local specs/tickets, but the quality-baseline reference cannot be resolved — record it as `unavailable` and tell the user instead of inventing paths.
+`pa` and `pado` are self-contained and ship the shared references (`QUALITY_STANDARD.md`, `NEXT_STEP_ROUTING.md`, `PLAN_HANDOFF.md`, `platforms/*.md`). `pats` and `patd` do not carry copies; their templates and shared-rule references point at the `pa`/`pado` skill copies. Installing `pats` or `patd` alone still produces local specs/tickets, but the quality-baseline reference cannot be resolved — record it as `unavailable` and tell the user instead of inventing paths.
 
 ## Maintainer check
 
-`skills/pa/references/` holds the shared references: `QUALITY_STANDARD.md` (the single source of truth for the cross-platform quality baseline), `platforms/*.md` (platform preview specs) and `NEXT_STEP_ROUTING.md` (scale routing + Issue Tracker rules shared by `/PA` and `/PADO`). The other skills reference them instead of restating them, and project docs record only project-specific deltas/exceptions. Every other skill whose `SKILL.md` points at `references/QUALITY_STANDARD.md` must ship byte-identical copies of all shared references (currently `skills/pado/references/`) so it can be installed standalone. After editing a shared reference or any skill, run:
+`skills/pa/references/` holds the shared references: `QUALITY_STANDARD.md` (the single source of truth for the cross-platform quality baseline), `platforms/*.md` (platform preview specs), `NEXT_STEP_ROUTING.md` (scale routing + Issue Tracker rules shared by `/PA` and `/PADO`) and `PLAN_HANDOFF.md` (plan version semantics + status gates shared by all four commands). The other skills reference them instead of restating them, and project docs record only project-specific deltas/exceptions. Every other skill whose `SKILL.md` points at `references/QUALITY_STANDARD.md` must ship byte-identical copies of all shared references (currently `skills/pado/references/`) so it can be installed standalone. After editing a shared reference or any skill, run:
 
 ```bash
 node scripts/check-quality-standard-sync.mjs          # verify copies (exits 1 on drift)
