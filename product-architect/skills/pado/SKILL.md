@@ -27,7 +27,7 @@ description: 触发词：/PADO、按已确认方案开始实现、执行单个 T
 
 开始编码前，在当前项目中寻找方案包，优先顺序：
 1. `docs/PROJECT_PLAN_INDEX.md`；
-2. `docs/PLAN.md`（小型项目或合并文档的项目）；旧版路径 `docs/FRONTEND_PLAN.md` 存在时按同义文档读取；
+2. `docs/PLAN.md`（小型项目或合并文档的项目）；旧版路径 `docs/FRONTEND_PLAN.md`、`docs/FRONTEND_ARCHITECTURE.md` 存在时按同义文档读取；
 3. `docs/PRODUCT_BRIEF.md`、`docs/DESIGN_DIRECTIONS.md`、`docs/DESIGN_SYSTEM.md`、`docs/ARCHITECTURE.md`、`docs/IMPLEMENTATION_PLAN.md`、`docs/ACCEPTANCE_CHECKLIST.md`（只读取实际存在的文档）；
 4. 由索引或已有项目文档明确引用的其他位置。
 
@@ -131,11 +131,11 @@ description: 触发词：/PADO、按已确认方案开始实现、执行单个 T
 
 ## 5. 通用质量标准（每个实现任务都必须落实）
 
-质量基线以本 Skill 附带的 `references/QUALITY_STANDARD.md` 为唯一权威来源，不在本文复述；实施时按需读取（整套方案执行时通读，单 Ticket 会话只读 `Minimal context to read` 列出的相关维度）。再按 Project profile 的 Platform 读取平台镜头 `references/platforms/web.md`、`references/platforms/mobile-app.md`、`references/platforms/desktop.md` 中适用的一份，作为参考量级与验证方式的补充（参考而非清单，偏离写一句理由）。
+质量基线以本 Skill 附带的 `references/QUALITY_STANDARD.md` 为唯一权威来源，不在本文复述；实施时按需读取（整套方案执行时通读，单 Ticket 会话只读 `Minimal context to read` 列出的相关维度）。再按 Project profile 的 Platform 读取对应平台 Preview 规范 `references/platforms/web.md`、`references/platforms/mobile-app.md`、`references/platforms/desktop.md` 中适用的一份，作为该平台 Preview 形态、参考量级与验证方式的补充（质量关注点参考而非清单，偏离写一句理由）。
 
 若项目文档（`docs/DESIGN_SYSTEM.md` 或 `docs/PLAN.md`）记录了经用户确认的项目级增量/例外，以项目约定为准；通用基线仍是底线，偏离需有理由。
 
-每完成一个页面、屏幕或主要组件就对照基线与平台镜头自检，不要等到全部开发结束。重点覆盖：层级与布局适配；排版、图标与视觉语言；语义 Token 与主题；交互状态与动效；性能目标；无障碍与边缘状态。
+每完成一个页面、屏幕或主要组件就对照基线与平台 Preview 规范自检，不要等到全部开发结束。重点覆盖：层级与布局适配；排版、图标与视觉语言；语义 Token 与主题；交互状态与动效；性能目标；无障碍与边缘状态。
 
 问题分级与修复顺序见基线 §7：**P0 → P1 → P2**。
 
@@ -165,7 +165,7 @@ description: 触发词：/PADO、按已确认方案开始实现、执行单个 T
 
 ### 6.3 视觉与交互验证（按平台适配）
 
-先看 Project profile 的 Platform 与可用验证工具，再选择证据方式（各平台的具体做法见对应平台镜头的「证据方式」）：
+先看 Project profile 的 Platform 与可用验证工具，再选择证据方式（各平台的具体做法见对应平台 Preview 规范的「证据方式」）：
 
 - **Web**：启动真实项目，在浏览器打开实际运行页面；至少一个桌面视口 + 一个窄屏视口，复杂布局加关键断点；有 Playwright / 截图工具时保存截图。
 - **移动 App**：在模拟器或真机运行，截取关键屏幕与关键状态；可用的 UI 测试 / 单测照常执行。

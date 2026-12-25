@@ -13,11 +13,11 @@ Describe the end-to-end user-observable or independently verifiable behavior thi
 ## Minimal context to read
 > 只列实际存在的文件；缺少独立文档时回退到 `docs/PLAN.md` 对应章节，不要引用不存在的文件。
 
-- Platform / preview form: <Web 页面 / 移动 App 手机壳屏幕流 / 桌面窗口壳 …>
+- Platform / Preview 形态: <Web 页面 / 移动 App 手机壳屏幕流 / 桌面窗口壳 …>
 - Design preview: `design-previews/<file>.html` (relevant section: )
 - Design tokens: `docs/DESIGN_SYSTEM.md` 或 `docs/PLAN.md` (section: )
 - Architecture / routes / navigation: `docs/ARCHITECTURE.md` 或 `docs/PLAN.md` (section: )
-- Quality baseline: skill `references/QUALITY_STANDARD.md` (key dimensions for this slice: ) + platform lens `references/platforms/<platform>.md`（适用时）+ 项目级增量/例外（如有）
+- Quality baseline: skill `references/QUALITY_STANDARD.md` (key dimensions for this slice: ) + platform preview spec `references/platforms/<platform>.md`（适用时）+ 项目级增量/例外（如有）
 - Related IDs: `DEC-XX`, `SEAM-XX`, `AC-XX`
 
 ## Definition of Done
@@ -33,5 +33,5 @@ Describe the end-to-end user-observable or independently verifiable behavior thi
 ## Handoff log (filled by `/PADO`)
 - Changed files:
 - Commands & results:
-- Verification tier (`implemented` / `build-verified` / `test-verified` / `device-or-browser-verified` / `visually-reviewed`):
+- Verification tier (`implemented` / `build-verified` / `test-verified` / `runtime-verified` / `visually-reviewed`):
 - Notes / follow-ups for next ticket:

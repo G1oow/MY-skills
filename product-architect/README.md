@@ -2,7 +2,7 @@
 
 Version: **2.0.0**
 
-This package separates discovery/planning, formal spec freezing, multi-session task decomposition, and implementation into four independently invokable Skills. It is **platform-agnostic**: the same workflow covers Web products, mobile apps, desktop apps, mini-programs and other front-end surfaces. Instead of relying on bloated fill-in-the-blank templates, it drives quality through **concise cross-platform engineering standards**, optional **platform lenses**, plus **compact golden examples** (plan-summary and ticket examples), keeping only the 3 minimal contract templates needed for cross-session handoff.
+This package separates discovery/planning, formal spec freezing, multi-session task decomposition, and implementation into four independently invokable Skills. It is **platform-agnostic**: the same workflow covers Web products, mobile apps, desktop apps, mini-programs and other front-end surfaces. Instead of relying on bloated fill-in-the-blank templates, it drives quality through **concise cross-platform engineering standards**, **platform preview specs**, plus **compact golden examples** (plan-summary and ticket examples), keeping only the 3 minimal contract templates needed for cross-session handoff.
 
 - **`/PA`** → `skills/pa/SKILL.md`: progressive discovery, project profile, distinct visual directions with independent HTML previews rendered in the platform-appropriate form, architecture proposal, and a right-sized plan package. Does **not** implement production code.
 - **`/PATS`** → `skills/pats/SKILL.md`: freezes the approved PA plan into a single formal specification (decision record), confirms testing/verification seams, and publishes to an Issue Tracker or `docs/specs/<slug>.md`. Analogous to Matt Pocock's `/to-spec`.
@@ -17,7 +17,7 @@ The package never assumes a platform:
 |---|---|---|
 | Project profile | `docs/PROJECT_PLAN_INDEX.md` → `Project profile` | `/PA` during discovery (platform, surfaces, constraints, available verification tools) |
 | Quality baseline | `skills/pa/references/QUALITY_STANDARD.md` | Cross-platform source of truth, copied byte-identically into every skill that references it |
-| Platform lens (optional) | `skills/pa/references/platforms/{web,mobile-app,desktop}.md` | The agent reads the matching lens, keeps only the dimensions that apply, and records a one-line reason for deviations |
+| Platform preview spec | `skills/pa/references/platforms/{web,mobile-app,desktop}.md` | Preview form per platform is normative (closer to the shipped product than the comparison HTML preview); quality focus and evidence tips are a reference — the agent keeps only what applies and records a one-line reason for deviations |
 | Preview form | `/PA` §3.3 | Web → page at desktop + narrow viewport; mobile app → phone frame with a tappable screen flow; desktop → window chrome |
 
 Previews are always standalone `.html` files openable in a browser; the platform only changes the shell and content organisation.
@@ -29,7 +29,7 @@ product-architect/
 ├── README.md
 ├── VERSION
 ├── scripts/
-│   ├── check-quality-standard-sync.mjs        # Verifies every shipped baseline + platform-lens copy is byte-identical (--sync to fix)
+│   ├── check-quality-standard-sync.mjs        # Verifies every shipped baseline + platform-preview-spec copy is byte-identical (--sync to fix)
 │   └── verify-pack.mjs                        # Verifies VERSION, frontmatter, template versions and in-pack path references
 ├── skills/
 │   ├── pa/
@@ -77,11 +77,11 @@ Install the four skill folders separately into your Coding Agent's Skills direct
 
 ## Maintainer check
 
-`skills/pa/references/QUALITY_STANDARD.md` is the single source of truth for the cross-platform quality baseline, and `skills/pa/references/platforms/*.md` are the optional platform lenses. The other skills reference them instead of restating them, and project docs record only project-specific deltas/exceptions. Every other skill whose `SKILL.md` points at `references/QUALITY_STANDARD.md` must ship byte-identical copies of the baseline **and** the platform lenses (currently `skills/pado/references/`) so it can be installed standalone. After editing the baseline, a lens or any skill, run:
+`skills/pa/references/QUALITY_STANDARD.md` is the single source of truth for the cross-platform quality baseline, and `skills/pa/references/platforms/*.md` are the platform preview specs. The other skills reference them instead of restating them, and project docs record only project-specific deltas/exceptions. Every other skill whose `SKILL.md` points at `references/QUALITY_STANDARD.md` must ship byte-identical copies of the baseline **and** the platform preview specs (currently `skills/pado/references/`) so it can be installed standalone. After editing the baseline, a preview spec or any skill, run:
 
 ```bash
 node scripts/check-quality-standard-sync.mjs          # verify copies (exits 1 on drift)
-node scripts/check-quality-standard-sync.mjs --sync   # copy the pa baseline + lenses into every skill that ships copies
+node scripts/check-quality-standard-sync.mjs --sync   # copy the pa baseline + platform preview specs into every skill that ships copies
 node scripts/verify-pack.mjs                          # verify VERSION / README version / template versions / frontmatter names / in-pack path references
 ```
 
@@ -93,7 +93,7 @@ Version 2.0.0 generalises the former `frontend-product-architect` package:
 
 - Package folder and name: `frontend-product-architect` → `product-architect`.
 - Commands: `/FPA` → `/PA`, `/FPATS` → `/PATS`, `/FPATD` → `/PATD`, `/FPADO` → `/PADO`; skill folders `fpa`/`fpats`/`fpatd`/`fpado` → `pa`/`pats`/`patd`/`pado`.
-- Baseline: `FRONTEND_QUALITY_STANDARD.md` → `QUALITY_STANDARD.md` (cross-platform) + `references/platforms/*.md` (optional lenses).
+- Baseline: `FRONTEND_QUALITY_STANDARD.md` → `QUALITY_STANDARD.md` (cross-platform) + `references/platforms/*.md` (platform preview specs).
 - Project docs: `docs/FRONTEND_PLAN.md` → `docs/PLAN.md`, `docs/FRONTEND_ARCHITECTURE.md` → `docs/ARCHITECTURE.md`. The skills still read the legacy file names when a project already has them.
 
 ## Tool capability and truthfulness

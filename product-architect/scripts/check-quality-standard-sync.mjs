@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Keeps every skill's copies of the shared quality baseline (QUALITY_STANDARD.md)
-// and the platform lenses (platforms/*.md) byte-identical to the single source of
+// and the platform preview specs (platforms/*.md) byte-identical to the single source of
 // truth shipped with /PA.
 //
 // Copies are discovered: every skill other than pa whose SKILL.md references
@@ -29,12 +29,15 @@ if (!existsSync(baseline)) {
   process.exit(2);
 }
 
-const platforms = existsSync(platformsDir)
-  ? readdirSync(platformsDir).filter((name) => name.endsWith(".md")).sort()
-  : [];
+if (!existsSync(platformsDir)) {
+  console.error(`[quality-standard-sync] missing platforms directory: ${relative(root, platformsDir)}`);
+  process.exit(2);
+}
+const platforms = readdirSync(platformsDir).filter((name) => name.endsWith(".md")).sort();
 const sharedFiles = ["QUALITY_STANDARD.md", ...platforms.map((name) => `platforms/${name}`)];
 if (platforms.length === 0) {
-  console.warn("[quality-standard-sync] no platform lens found under skills/pa/references/platforms; only the baseline is checked");
+  console.error("[quality-standard-sync] no platform preview spec found under skills/pa/references/platforms");
+  process.exit(2);
 }
 
 const targetSkills = readdirSync(skillsDir, { withFileTypes: true })

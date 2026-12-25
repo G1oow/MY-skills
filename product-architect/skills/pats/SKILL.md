@@ -24,7 +24,7 @@ description: 触发词：/PATS、固化正式需求规格、Formal Spec / Decisi
 优先定位以下来源（若用户显式传入路径、Issue 编号或 URL，优先读取该参数）：
 1. `docs/PROJECT_PLAN_INDEX.md`（并按索引读取 `PRODUCT_BRIEF.md`、`DESIGN_DIRECTIONS.md`、`DESIGN_SYSTEM.md`、`ARCHITECTURE.md`、`IMPLEMENTATION_PLAN.md`、`ACCEPTANCE_CHECKLIST.md`）；
 2. `docs/PLAN.md`（小型项目，或合并文档的标准档项目）；
-3. 旧版路径 `docs/FRONTEND_PLAN.md`（存在时按同义文档读取）；
+3. 旧版路径 `docs/FRONTEND_PLAN.md`、`docs/FRONTEND_ARCHITECTURE.md`（存在时按同义文档读取）；
 4. 当前会话中已确认的补充决策。
 
 检查状态：
@@ -51,7 +51,7 @@ description: 触发词：/PATS、固化正式需求规格、Formal Spec / Decisi
 1. **背景与目标**：产品目标、目标用户、核心任务、成功标准；
 2. **Project profile 与范围边界**：Platform、Surface、Must / Should / Later / Out of Scope（清晰列出“明确不做”）；
 3. **关键决策记录（Decision Record）**：引用 `DEC-XX`，说明最终选择、理由、明确放弃的备选方案；
-4. **选定设计与质量约束**：设计方向、HTML Preview 路径与预览形态、核心 Design Token 约束、通用质量基线（`/PA` 技能包的 QUALITY_STANDARD.md）引用 + 平台镜头（`platforms/<platform>.md`，适用时）+ 项目级增量/例外；
+4. **选定设计与质量约束**：设计方向、HTML Preview 路径与预览形态、核心 Design Token 约束、通用质量基线（`/PA` 技能包的 QUALITY_STANDARD.md）引用 + 平台 Preview 规范（`platforms/<platform>.md`，适用时）+ 项目级增量/例外；
 5. **架构与边界**：技术栈、路由或导航、组件分层、状态/数据流、真实 API vs Mock 边界；
 6. **测试与验收接缝（Agreed Seams）**：已确认的验证接缝与对应 `ACCEPTANCE_CHECKLIST` 项；
 7. **已知风险、假设与未决问题**：明确标记哪些是事实、哪些是假设。

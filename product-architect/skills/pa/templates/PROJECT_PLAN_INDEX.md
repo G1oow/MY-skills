@@ -17,8 +17,9 @@
 - Surface & form（页面 / 屏幕 / 窗口 / 其他）:
 - Stack / rendering:
 - Target devices / OS / browsers:
+- Constraints（品牌、设备、时间、上架或分发限制等）:
 - Available verification tools（浏览器、模拟器或真机、截图、测试框架）:
-- Platform lens applied: `references/platforms/<platform>.md` 或 none
+- Platform preview spec applied: `references/platforms/<platform>.md` 或 none
 
 ## Plan status
 - Status: `draft` / `ready-for-review` / `approved`
@@ -28,7 +29,7 @@
 ## Selected design
 - Selected direction:
 - Preview entry: `design-previews/index.html`
-- Preview form（页面 / 手机壳屏幕流 / 窗口壳）:
+- Preview 形态（页面 / 手机壳屏幕流 / 窗口壳）:
 - Selected Preview file:
 - User-confirmed design decisions:
 - Pending design decisions:
@@ -41,7 +42,7 @@
 - Existing assets to reuse:
 
 ## Source-of-truth documents
-> 标准档文档为推荐清单而非强制清单：未生成的可选文档在本表写明“并入哪份文档”或“为何不需要”；中型项目可合并为一份决策密度高的 `docs/PLAN.md`。通用质量基线来自 Skill 的 `references/QUALITY_STANDARD.md` 与平台镜头，不在项目内重复拷贝。
+> 标准档文档为推荐清单而非强制清单：未生成的可选文档在本表写明“并入哪份文档”或“为何不需要”；中型项目可合并为一份决策密度高的 `docs/PLAN.md`。通用质量基线来自 Skill 的 `references/QUALITY_STANDARD.md` 与平台 Preview 规范，不在项目内重复拷贝。
 
 | Document | Path | Status / notes |
 |---|---|---|

@@ -1,6 +1,6 @@
-# Desktop Lens — 参考镜头（不是强制清单）
+# Desktop Preview — 平台 Preview 规范（桌面端）
 
-> 当 Project Profile 的 Platform 为桌面端（Electron / Tauri / 原生 macOS · Windows · Linux 应用）时按需读取。只采用对项目成立的维度；偏离时写一句理由。通用判断标准仍以 `references/QUALITY_STANDARD.md` 为准。
+> 当 Project Profile 的 Platform 为桌面端（Electron / Tauri / 原生 macOS · Windows · Linux 应用）时读取。Preview 形态按本规范执行；质量关注点是参考而不是清单，偏离时写一句理由。通用判断标准仍以 `references/QUALITY_STANDARD.md` 为准。
 
 ## 质量关注点
 - **窗口行为**：最小尺寸、缩放后的布局、多窗口/多面板、全屏与还原；窗口过小时不出现不可达操作。
@@ -14,7 +14,7 @@
 - 构建并启动真实窗口截图；或用窗口壳 `.html` 预览配合运行证据。
 - 记录构建 / 启动 / 测试命令与结果；快捷键与菜单以实际运行或清单核对为准。
 
-## Preview form
+## Preview 形态（按本规范执行）
 - 每个方向一个独立 `.html`，用窗口壳承载（标题栏、菜单栏或工具栏、可选侧栏），必要时给出多面板布局。
 - 关键快捷键与菜单项直接标注在界面上或旁侧说明中。
 - 纯命令行类项目可出终端风格的 `.html`（命令、输出、状态码）。

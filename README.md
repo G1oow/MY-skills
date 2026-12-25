@@ -26,7 +26,7 @@
 
 ## product-architect
 
-当前版本 **2.0.0**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与可选平台镜头，并按项目规模裁剪流程。
+当前版本 **2.0.0**（见 [`product-architect/VERSION`](product-architect/VERSION)）。把「想法 → 方案 → 正式规格 → 纵向任务 → 实施验证」拆成四个可独立调用的 Skill，共用同一份**跨平台**质量标准与平台 Preview 规范，并按项目规模裁剪流程。
 
 | 命令 | Skill | 职责 |
 | --- | --- | --- |
@@ -35,7 +35,7 @@
 | `/PATD` | [`patd`](product-architect/skills/patd/SKILL.md) | 拆成适配单会话的纵向 Ticket，标注真实 `Blocked by` 依赖，确认粒度后发布到 Issue Tracker 或 `docs/tickets/` |
 | `/PADO` | [`pado`](product-architect/skills/pado/SKILL.md) | 按已确认方案或单个 Ticket 实施，按平台适配的方式运行检查与视觉审查、修复并同步交付记录 |
 
-平台差异不写进流程：`/PA` 在项目画像里记录 Platform 与可用验证工具，按需读取 `references/platforms/{web,mobile-app,desktop}.md` 作为参考镜头；Preview 始终是独立 `.html`，只是形态不同（Web 页面、移动 App 手机壳屏幕流、桌面窗口壳）。
+平台差异不写进流程：`/PA` 在项目画像里记录 Platform 与可用验证工具，读取 `references/platforms/{web,mobile-app,desktop}.md` 作为平台 Preview 规范，决定各方向 Preview 的形态；Preview 始终是独立 `.html`，只是形态不同（Web 页面、移动 App 手机壳屏幕流、桌面窗口壳）。
 
 选择哪条路径取决于规模：
 
@@ -87,7 +87,7 @@ done
 修改 `product-architect` 后运行以下两条命令，二者是技能包的提交门禁（需要 Node.js）：
 
 ```bash
-node product-architect/scripts/check-quality-standard-sync.mjs   # 校验质量基线与平台镜头副本字节一致，加 --sync 同步
+node product-architect/scripts/check-quality-standard-sync.mjs   # 校验质量基线与平台 Preview 规范副本字节一致，加 --sync 同步
 node product-architect/scripts/verify-pack.mjs                   # 校验 VERSION、README 版本、frontmatter、模板版本与包内路径引用
 ```
 

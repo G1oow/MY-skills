@@ -1,6 +1,6 @@
-# Mobile App Lens — 参考镜头（不是强制清单）
+# Mobile App Preview — 平台 Preview 规范（移动 App）
 
-> 当 Project Profile 的 Platform 为移动 App（iOS / Android 原生、Flutter、React Native、Kotlin Multiplatform、uni-app 等跨端）时按需读取。只采用对项目成立的维度；偏离时写一句理由。通用判断标准仍以 `references/QUALITY_STANDARD.md` 为准。
+> 当 Project Profile 的 Platform 为移动 App（iOS / Android 原生、Flutter、React Native、Kotlin Multiplatform、uni-app 等跨端）时读取。Preview 形态按本规范执行；质量关注点是参考而不是清单，偏离时写一句理由。通用判断标准仍以 `references/QUALITY_STANDARD.md` 为准。
 
 ## 质量关注点
 - **导航与信息架构**：遵循平台惯例（底部 Tab / 栈导航 / 模态），返回路径与层级清晰，深链可到达；单手可达区与关键操作位置合理。
@@ -17,7 +17,7 @@
 - 可用的构建 / 单测 / UI 测试命令按项目实际执行并记录。
 - 视觉审查至少覆盖一条主流程的连续屏幕，以及空/错/载等状态。
 
-## Preview form
+## Preview 形态（按本规范执行）
 - 每个方向一个独立 `.html`，用手机壳承载（如 390 × 844，或按目标设备尺寸），壳内按真实屏幕布局。
 - **屏幕流**：把 2–5 个关键屏幕串联可点通（例：首页 → 详情 → 完成），并在页面上标出当前屏幕与流程顺序。
 - 体现底部导航、安全区、手势/返回入口与空/错/载态；模拟数据必须标注为模拟。

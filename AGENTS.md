@@ -2,7 +2,7 @@
 
 本仓库维护 Agent 技能，目前包含 `release-notes`（见 `release-notes/SKILL.md`）与 `product-architect` 产品架构四命令技能包（`pa` / `pats` / `patd` / `pado`，见 `product-architect/README.md`，Web / 移动 App / 桌面端等平台通用）。
 
-`product-architect` 的跨平台质量基线唯一来源是其 `skills/pa/references/QUALITY_STANDARD.md`，平台镜头唯一来源是 `skills/pa/references/platforms/`；引用它们的其它技能必须随包携带字节一致的副本。修改技能包后运行 `node product-architect/scripts/check-quality-standard-sync.mjs`（或追加 `--sync` 同步副本），并运行 `node product-architect/scripts/verify-pack.mjs`（校验 VERSION、README 版本、frontmatter、模板版本与包内路径引用）。
+`product-architect` 的跨平台质量基线唯一来源是其 `skills/pa/references/QUALITY_STANDARD.md`，平台 Preview 规范唯一来源是 `skills/pa/references/platforms/`；SKILL.md 中按路径引用它们的其它技能必须随包携带字节一致的副本。修改技能包后运行 `node product-architect/scripts/check-quality-standard-sync.mjs`（或追加 `--sync` 同步副本），并运行 `node product-architect/scripts/verify-pack.mjs`（校验 VERSION、README 版本、frontmatter、模板版本与包内路径引用）。
 
 ## 渲染示例 note
 

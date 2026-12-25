@@ -16,7 +16,7 @@ description: 触发词：/PATD、把方案拆成任务、纵向切片 Ticket、B
   - **禁止**按“Ticket 1 写全部类型 → Ticket 2 写全部 UI 组件 → Ticket 3 接全部接口 → Ticket 4 补测试”这样横切，否则前几个 Ticket 无法单独验收，返工率极高。
 2. **适配单个全新上下文窗口（Single Fresh Context Window）**：
   - 执行某个 Ticket 的新会话**没有看过你当前的 `/PA` 对话**。
-  - 每个 Ticket 必须自包含精确的文档引用（Spec / Design System / HTML Preview / Quality Standard / 平台镜头 / Acceptance ID），既不让后续会话重新猜测，也不逼它吞下整个无关文档包。
+  - 每个 Ticket 必须自包含精确的文档引用（Spec / Design System / HTML Preview / Quality Standard / 平台 Preview / Acceptance ID），既不让后续会话重新猜测，也不逼它吞下整个无关文档包。
 3. **前置重构优先（Prefactoring First）**：
   - 遵循“先让改动变得容易，再做容易的改动”。如设计 Token、公共布局壳、路由/导航骨架、模拟数据契约是多个切片的共同前提，将其作为前置 Ticket 排在最前。
 4. **只标真实阻塞边（Real Blocking Edges）**：
@@ -31,7 +31,7 @@ description: 触发词：/PATD、把方案拆成任务、纵向切片 Ticket、B
 优先按以下顺序定位输入（若用户显式传入路径、Issue 编号或 URL，优先读取该参数）：
 1. `/PATS` 产出的正式需求规格（Issue 或 `docs/specs/*.md`）；
 2. `docs/PROJECT_PLAN_INDEX.md` 及关联文档（`IMPLEMENTATION_PLAN.md`、`DESIGN_SYSTEM.md`、`ARCHITECTURE.md`、`ACCEPTANCE_CHECKLIST.md`）；
-3. `docs/PLAN.md`（小型项目或合并文档的项目）；旧版路径 `docs/FRONTEND_PLAN.md` 存在时按同义文档读取。
+3. `docs/PLAN.md`（小型项目或合并文档的项目）；旧版路径 `docs/FRONTEND_PLAN.md`、`docs/FRONTEND_ARCHITECTURE.md` 存在时按同义文档读取。
 
 从 Project profile 读取 Platform 与可用验证工具：Ticket 的验收描述使用该平台的真实语言（页面视口 / 屏幕流 / 窗口与快捷键），不要把 Web 的验收方式套到移动 App 或桌面端上。
 
@@ -44,7 +44,7 @@ description: 触发词：/PATD、把方案拆成任务、纵向切片 Ticket、B
 - **Blocked by**：必须先完成的 Ticket 编号列表，或 `None (can start immediately)`；
 - **交付行为（What it delivers）**：从用户/系统视角描述完成后能实际演示或验证什么（而非按代码层列 TODO）；
 - **引用上下文（Context pointers）**：该任务最小必须阅读的文档段落、HTML Preview 路径与预览形态、设计 Token 或 Seam/AC ID（文档按实际存在的文件引用；缺少独立文档时指向 `docs/PLAN.md` 对应章节）；
-- **完成定义（DoD）**：包含对应验收条件、相关的 QUALITY_STANDARD.md 维度（布局、状态、无障碍等）+ 适用时的平台镜头（`platforms/<platform>.md`）及项目增量/例外（如有）；
+- **完成定义（DoD）**：包含对应验收条件、相关的 QUALITY_STANDARD.md 维度（布局、状态、无障碍等）+ 适用时的平台 Preview 规范（`platforms/<platform>.md`）及项目增量/例外（如有）；
 
 **单会话可完成的量化信号**（多数满足即可；出现任一“拆分信号”就继续拆）：
 - 规模：一个可独立演示的纵向切片，涉及 ≤ 3 个主要页面/屏幕/窗口/组件区域、≤ 2 条验收项（AC）；
